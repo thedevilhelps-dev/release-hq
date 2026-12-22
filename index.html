@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Undying Word · Release HQ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Fixed palette scoped to .muw so the page looks the same in any browser or viewer. */
+  body { margin: 0; background: var(--background, #0b0b0c); font-family: Inter, var(--font-sans, system-ui), sans-serif; }
+  .muw {
+    --ink: #ecebe8; --dim: #9b9893; --faint: #5f5c58; --bg: #0e0d0d; --panel: #171515; --line: #2a2625;
+    --blood: #c8102e; --ember: #ff4d3d; --ok: #6fbf73; --warn: #e8b23a; --info: #8fa8c8;
+    background: radial-gradient(1200px 500px at 85% -10%, #3a0a10 0%, transparent 60%), var(--bg);
+    color: var(--ink); padding: 28px; border-radius: var(--radius, 12px); line-height: 1.45; font-size: 14px;
+  }
+  .muw * { box-sizing: border-box; }
+  .display { font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .04em; font-weight: 400; }
+  .kicker { color: var(--ember); font-size: 11px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; }
+  .dim { color: var(--dim); } .faint { color: var(--faint); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: end; padding-bottom: 20px; }
+  .hero h1 { margin: 6px 0 4px; font-size: clamp(40px, 7vw, 76px); line-height: .9; }
+  .hero h1 span { color: var(--blood); }
+  .hero .sub { color: var(--dim); margin: 0; }
+  .count { text-align: right; }
+  .count .num { font-size: clamp(64px, 10vw, 112px); line-height: .85; text-shadow: 0 0 30px rgba(200,16,46,.45); }
+  .count .lbl { color: var(--dim); font-size: 12px; }
+
+  /* Tabs */
+  .tabs { display: flex; gap: 4px; border-bottom: 1px solid var(--line); margin-bottom: 4px; flex-wrap: wrap; }
+  .tabs button { all: unset; cursor: pointer; font-family: "Bebas Neue", Impact, sans-serif; letter-spacing: .06em; font-size: 22px;
+    padding: 8px 16px 6px; color: var(--dim); border-bottom: 3px solid transparent; margin-bottom: -1px; }
+  .tabs button:hover { color: var(--ink); }
+  .tabs button[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--blood); }
+  .tabs button:focus-visible { outline: 2px solid var(--ember); outline-offset: 2px; border-radius: 4px; }
+  .panel[hidden] { display: none; }
+
+  /* Shared blocks */
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; }
+  .card h3 { margin: 0 0 10px; font-size: 22px; }
+  .card p { margin: 0 0 8px; } .card ul { margin: 0; padding-left: 18px; } .card li { margin: 4px 0; }
+  h2.section { font-size: 34px; margin: 34px 0 6px; } .section-sub { color: var(--dim); margin: 0 0 14px; }
+  .row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
+  .row:first-of-type { border-top: 0; }
+  .row b { font-weight: 600; } .row em { font-style: normal; color: var(--dim); white-space: nowrap; }
+  .row.hot em { color: var(--ember); font-weight: 600; }
+  .goal { margin: 8px 0 14px; } .goal .top { display: flex; justify-content: space-between; font-size: 13px; }
+  .bar { height: 8px; background: #2a2423; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+  .bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--blood), var(--ember)); border-radius: 99px; }
+  .vote { padding: 8px 0; border-top: 1px solid var(--line); } .vote:first-of-type { border-top: 0; }
+  .vote small { display: block; color: var(--dim); }
+  .vote.decided b { color: var(--ok); } .vote.decided b::before { content: "✓ "; }
+  .tag { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 2px 7px; border-radius: 99px; border: 1px solid currentColor; }
+  .s-done { color: var(--ok); } .s-now { color: var(--ember); } .s-next { color: var(--warn); } .s-later { color: var(--faint); } .s-blocked { color: #ff6b9a; } .s-vote { color: var(--info); }
+
+  /* Plan */
+  .phases { display: grid; gap: 14px; }
+  .phase { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px 16px 8px; position: relative; overflow: hidden; }
+  .phase.current { border-color: var(--blood); box-shadow: 0 0 0 1px var(--blood), 0 10px 40px -20px var(--blood); }
+  .phase.current::before { content: "YOU ARE HERE"; position: absolute; top: 14px; right: 16px; font-size: 10px; font-weight: 700; letter-spacing: .18em; color: var(--ember); }
+  .phase.past { opacity: .6; }
+  .phase header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; padding-right: 110px; }
+  .phase header .display { font-size: 26px; } .phase header .when { color: var(--dim); font-size: 12px; }
+  .task { display: grid; grid-template-columns: 1fr 150px 82px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .task .what b { font-weight: 600; } .task .what small { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .task .who { color: var(--dim); font-size: 12px; } .task .who.sugg::after { content: " *"; color: var(--warn); }
+  .task .st { text-align: right; } .task .due { color: var(--ember); font-size: 11px; font-weight: 600; display: block; margin-top: 2px; }
+  .checkin { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+  .checkin div { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .n { font-size: 30px; color: var(--blood); line-height: 1; }
+
+  /* Brainstorm */
+  .steps { display: grid; gap: 10px; }
+  .step { display: grid; grid-template-columns: 56px 1fr 70px; gap: 14px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; }
+  .step .n { font-size: 38px; } .step h4 { margin: 2px 0 4px; font-size: 15px; } .step p { margin: 0; color: var(--dim); }
+  .step .mins { text-align: right; color: var(--ember); font-weight: 600; font-size: 12px; padding-top: 4px; }
+  .buckets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .buckets span { font-size: 11px; padding: 3px 9px; border: 1px solid var(--line); border-radius: 99px; color: var(--ink); }
+  .checklist { list-style: none; padding: 0 !important; }
+  .checklist li { padding: 7px 0 7px 28px; position: relative; border-top: 1px solid var(--line); }
+  .checklist li:first-child { border-top: 0; }
+  .checklist li::before { content: ""; position: absolute; left: 0; top: 9px; width: 14px; height: 14px; border: 2px solid var(--blood); border-radius: 3px; }
+
+  /* Voice */
+  .quote { font-family: "Bebas Neue", Impact, sans-serif; font-size: 24px; letter-spacing: .03em; line-height: 1.05; color: var(--ink); margin: 0 0 4px; }
+  .quote + small { color: var(--faint); }
+  .captions { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .post { background: #111010; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .post .art { aspect-ratio: 16 / 9; display: grid; place-items: center; padding: 18px; text-align: center;
+    background: radial-gradient(400px 160px at 50% 120%, #4a0b13, transparent 70%), #0a0909; border-bottom: 1px solid var(--line); }
+  .post .art span { font-family: "Bebas Neue", Impact, sans-serif; font-size: 26px; letter-spacing: .04em; line-height: 1.05; }
+  .post .body { padding: 12px 14px 14px; }
+  .post .label { font-size: 10px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--ember); }
+  .post .cap { margin: 6px 0 0; } .post .cap b { font-weight: 600; }
+  .note { border-left: 3px solid var(--warn); padding: 10px 14px; background: rgba(232,178,58,.06); border-radius: 0 8px 8px 0; color: var(--ink); margin: 0 0 14px; }
+
+  .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  @media (max-width: 640px) {
+    .muw { padding: 18px; } .hero { grid-template-columns: 1fr; } .count { text-align: left; }
+    .task { grid-template-columns: 1fr auto; } .task .who { grid-column: 1; } .task .st { grid-row: 1 / span 2; grid-column: 2; }
+    .phase header { padding-right: 0; } .phase.current::before { position: static; display: block; margin-bottom: 6px; }
+    .step { grid-template-columns: 44px 1fr; } .step .mins { grid-column: 2; text-align: left; padding: 0; }
+    .tabs button { font-size: 18px; padding: 8px 10px 6px; }
+  }
+</style>
+</head>
+<body>
+<div class="muw">
+  <section class="hero" id="hero"></section>
+
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="board" aria-selected="true">Release Board</button>
+    <button role="tab" data-tab="brainstorm" aria-selected="false">Brainstorm</button>
+    <button role="tab" data-tab="voice" aria-selected="false">Voice + Captions</button>
+  </nav>
+
+  <!-- ========================= TAB 1: RELEASE BOARD ========================= -->
+  <section class="panel" id="board" role="tabpanel"></section>
+
+  <!-- ========================= TAB 2: BRAINSTORM ========================= -->
+  <section class="panel" id="brainstorm" role="tabpanel" hidden>
+    <div class="grid">
+      <div class="card"><h3 class="display">The session</h3>
+        <div class="row"><b>When</b><em>Next weekly meetup</em></div>
+        <div class="row"><b>Length</b><em>About 75 minutes</em></div>
+        <div class="row"><b>Goal</b><em>All ideas out → pick the best</em></div>
+      </div>
+      <div class="card"><h3 class="display">Before you show up</h3>
+        <ul>
+          <li>Listen to <b>PAWNS</b> and <b>GUNSLINGER</b> once, start to finish.</li>
+          <li>Bring <b>3 ideas</b>, any size, from a whole video to a single photo.</li>
+          <li>Bring <b>1 reference</b>: something from any band that made you think "I want that."</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section display">Run of show</h2>
+    <div class="steps">
+      <div class="step"><div class="n display">01</div><div><h4>Ground rules</h4><p>No shooting ideas down until step 4. Quantity first. Phones away except for references.</p></div><div class="mins">2 min</div></div>
+      <div class="step"><div class="n display">02</div><div><h4>What are these songs about?</h4><p>Yanni walks through what each song means. Then everyone names <b style="color:var(--ink)">one image</b> the song puts in their head. Write them all down, because this is the video's raw material.</p></div><div class="mins">10 min</div></div>
+      <div class="step"><div class="n display">03</div><div><h4>Idea dump</h4><p>5 minutes of silent writing on sticky notes or cards, then go around the room, one idea at a time, until everyone's out. Sort into buckets:</p>
+        <div class="buckets"><span>Music video</span><span>Playthroughs</span><span>Short clips</span><span>Photo + art</span><span>Live + merch</span><span>Wild cards</span></div></div><div class="mins">20 min</div></div>
+      <div class="step"><div class="n display">04</div><div><h4>Reality check</h4><p>For each idea still standing: Do we love it? What does it cost? Who makes it? <b style="color:var(--ink)">Can it be cut into 5+ short clips?</b> Then everyone gets 3 votes, and you can put more than one on an idea you love.</p></div><div class="mins">15 min</div></div>
+      <div class="step"><div class="n display">05</div><div><h4>Decide</h4><p>Lock the checklist below. Anything you can't settle goes to a 3-of-5 vote right there.</p></div><div class="mins">15 min</div></div>
+      <div class="step"><div class="n display">06</div><div><h4>Logistics votes</h4><p>Upload early (Jan 8–9)? Keep Tue Jan 26 or move to Fri Jan 29? Which song to pitch to Spotify editorial? Discord?</p></div><div class="mins">10 min</div></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h3 class="display">Leave the room with</h3>
+        <ul class="checklist">
+          <li><b>Music video:</b> the concept (or 2 finalists), which song, and a target date</li>
+          <li><b>Playthrough:</b> which song, Matt + Clayton together or separately</li>
+          <li><b>3 teasers</b> for Jan 13–25, from footage we already have</li>
+          <li><b>Owners:</b> one name per item</li>
+          <li><b>Logistics votes</b> from step 6</li>
+        </ul>
+      </div>
+      <div class="card"><h3 class="display">If the room goes quiet</h3>
+        <ul>
+          <li>Our songs are about being trapped, cycles, and the will to break out. What does that <b>look</b> like?</li>
+          <li>What one shot would make someone stop scrolling in the <b>first second</b>?</li>
+          <li>What could we film <b>in one evening</b> at rehearsal with what we own?</li>
+          <li>What do we want people to <b>feel</b> after the video?</li>
+          <li>Could a <b>merch design</b> tie into one of the new songs?</li>
+        </ul>
+      </div>
+    </div>
+    <p class="section-sub" style="margin-top:16px">Afterward, snap a photo of the notes or the sticky-note wall and send it to Matt. It becomes the updated board, a video shot list, and a posting calendar.</p>
+  </section>
+
+  <!-- ========================= TAB 3: VOICE + CAPTIONS ========================= -->
+  <section class="panel" id="voice" role="tabpanel" hidden>
+    <div class="grid">
+      <div class="card"><h3 class="display">What we write about</h3>
+        <ul>
+          <li><b>Trapped:</b> prisons, locked away, no exit</li>
+          <li><b>Cycles:</b> the grind, on repeat, going in circles</li>
+          <li><b>Alive but dead:</b> hollow graves, dead men standing</li>
+          <li><b>Will vs. fate:</b> defiance, refusing to break</li>
+          <li><b>Us vs. them:</b> a collective <i>we</i> against a selfish <i>they</i></li>
+          <li><b>Disease:</b> in IFSNTBT <i>and</i> PAWNS, a thread from the EP to the new release</li>
+        </ul>
+      </div>
+      <div class="card"><h3 class="display">Signature move: the reversal</h3>
+        <p class="quote">All for one is none for all.</p><small>CONTAINED</small>
+        <p class="quote" style="margin-top:12px">Not all that's fought for, is all that's won.</p><small>THE UNSEEN</small>
+        <p class="quote" style="margin-top:12px">Divide them all up and together they fall.</p><small>CONTAINED</small>
+      </div>
+      <div class="card"><h3 class="display">Also</h3>
+        <ul>
+          <li><b>Staccato phrasing:</b> "Don't stop, to think, I'm not / Alive and breathing"</li>
+          <li><b>Short commands:</b> "Spare no one." "Save face." "Walk free."</li>
+          <li><b>Physical images:</b> ashes, decay, cold breath, water, light in the dark</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section display">Rules for social</h2>
+    <div class="checkin">
+      <div><div class="n display">01</div><b>Lead with a line</b><br><span class="dim">A lyric or a reversal first, then the facts.</span></div>
+      <div><div class="n display">02</div><b>Under ~100 characters</b><br><span class="dim">Instagram cuts the caption off around there.</span></div>
+      <div><div class="n display">03</div><b>Real lyrics first</b><br><span class="dim">Quote them before inventing new lines. The lyrics are the brand.</span></div>
+      <div><div class="n display">04</div><b>Then one plain line</b><br><span class="dim">What, when, where. "Out 1.26. Link in bio."</span></div>
+      <div><div class="n display">05</div><b>TITLES IN CAPS</b><br><span class="dim">Matching the lyric sheets.</span></div>
+      <div><div class="n display">06</div><b>No hype words</b><br><span class="dim">No "banger," no emoji clutter, no explaining the art.</span></div>
+      <div><div class="n display">07</div><b>3–5 hashtags</b><br><span class="dim">Specific: #metalcore #chicagometal #newmetal</span></div>
+      <div><div class="n display">08</div><b>Hook in second one</b><br><span class="dim">On Reels and TikTok, put the line on screen right away.</span></div>
+    </div>
+
+    <h2 class="section display">Draft captions</h2>
+    <p class="note">Drafts for the band to react to. Nothing gets posted until the band approves it. These assume the Jan 26 date, so they'll change if the band votes to move it.</p>
+    <div class="captions">
+      <div class="post"><div class="art"><span>The dark is cold. Our will is our only light.</span></div><div class="body"><div class="label">01 · Announcement</div><p class="cap">PAWNS + GUNSLINGER, two new songs, out 1.26. Pre-save in bio.</p></div></div>
+      <div class="post"><div class="art"><span>Sift through the ashes. You'll find it all there.</span></div><div class="body"><div class="label">02 · Studio teaser</div><p class="cap">New music 1.26.</p></div></div>
+      <div class="post"><div class="art"><span>Not all of us are meant to survive.</span></div><div class="body"><div class="label">03 · Countdown</div><p class="cap">PAWNS · 1.26</p></div></div>
+      <div class="post"><div class="art"><span>We were the disease. Now become it.</span></div><div class="body"><div class="label">04 · One week out</div><p class="cap">7 days. PAWNS + GUNSLINGER. <span class="faint">(Ties the EP to the new release.)</span></p></div></div>
+      <div class="post"><div class="art"><span>Two guitars. No way out.</span></div><div class="body"><div class="label">05 · Playthrough</div><p class="cap">PAWNS playthrough with Matt + Clayton.</p></div></div>
+      <div class="post"><div class="art"><span>It's out.</span></div><div class="body"><div class="label">06 · Release day</div><p class="cap">PAWNS + GUNSLINGER, everywhere now. First songs from all five of us. Turn it up, then tell someone.</p></div></div>
+      <div class="post"><div class="art"><span>We are all just prisoners of our own fate.</span></div><div class="body"><div class="label">07 · EP: IFSNTBT</div><p class="cap">If PAWNS hit, start here. IT FEELS SO NICE TO BE TRAPPED, on the EP. Link in bio.</p></div></div>
+      <div class="post"><div class="art"><span>All for one is none for all.</span></div><div class="body"><div class="label">08 · EP: Contained</div><p class="cap">CONTAINED, from the EP.</p></div></div>
+      <div class="post"><div class="art"><span>Spare no one.</span></div><div class="body"><div class="label">09 · Live clip</div><p class="cap">Live, Chicago.</p></div></div>
+    </div>
+    <p class="section-sub" style="margin-top:16px"><b style="color:var(--warn)">Still needed:</b> GUNSLINGER lyrics, which aren't in Drive yet. Once they're uploaded, GUNSLINGER gets its own lines. And tell Matt which captions feel right and which feel off.</p>
+  </section>
+
+  <div class="foot"><span id="updated"></span><span>Send changes to Matt, who updates the board</span></div>
+</div>
+
+<script>
+/* ===================== EDIT THIS BLOCK TO UPDATE THE BOARD ===================== */
+const BOARD = {
+  updated: "2026-12-21",
+  release: "2027-01-26T00:00:00",
+  releaseLabel: "Tue · Jan 26, 2027",
+  songs: "PAWNS + GUNSLINGER",
+  keyDates: [
+    { what: "Creative brainstorm", when: "Next weekly meetup" },
+    { what: "Target upload (early)", when: "Jan 8–9" },
+    { what: "Art + DistroKid deadline", when: "Tue Jan 12", hot: true },
+    { what: "Spotify pitch, latest", when: "Tue Jan 19", hot: true },
+    { what: "Release day", when: "Tue Jan 26", hot: true },
+    { what: "Results check", when: "Wed Mar 31" },
+  ],
+  goals: [
+    { what: "Instagram followers", now: 442, target: 1000 },
+    { what: "Playlist placements", now: 0, target: 5, note: "target is a placeholder; set it at the brainstorm" },
+  ],
+  decided: [
+    { q: "One 2-song release (not two separate singles)", when: "Dec 19" },
+  ],
+  votes: [
+    { q: "Which song do we pitch to Spotify editorial?", why: "Spotify lets you pitch only one song per release." },
+    { q: "Upload a few days early (Jan 8–9)?", why: "Buys more time for the Spotify editorial pitch." },
+    { q: "Keep Tuesday Jan 26, or move to Friday Jan 29?", why: "Fridays line up with New Music Friday + Release Radar." },
+    { q: "Move band chat to Discord?", why: "Optional. One channel per topic beats text threads." },
+  ],
+  // status: done | now | next | later | blocked | vote      sugg: true = suggested owner, not agreed yet
+  phases: [
+    { name: "Lock it in", from: "2026-12-21", to: "2027-01-03", tasks: [
+      { what: "Answer the logistics text (upload date + release day)", who: "Everyone", status: "now" },
+      { what: "Creative brainstorm", note: "Artist first: pick the ideas we want to make. See the Brainstorm tab", who: "Everyone", status: "next" },
+      { what: "Pick the music video concept + which song gets it", who: "Band vote", status: "vote" },
+      { what: "Pick which song to pitch to Spotify editorial", who: "Band vote", status: "vote" },
+      { what: "Pick the playthrough song", who: "Matt + Clayton", status: "next" },
+      { what: "Confirm credits, titles, lyrics for release metadata", note: "Includes getting GUNSLINGER lyrics into Drive", who: "Yanni", sugg: true, status: "next" },
+    ]},
+    { name: "Art + upload", from: "2027-01-04", to: "2027-01-12", tasks: [
+      { what: "Final cover art for the 2-song release", who: "Eduardo", status: "now", due: "Jan 12" },
+      { what: "Upload the 2-song release to DistroKid", note: "Aim for Jan 8–9; hard deadline Jan 12", who: "TBD (account owner)", status: "next", due: "Jan 12" },
+      { what: "Spotify Canvas loops (optional)", note: "Short looping visuals; can reuse art or studio footage", who: "Eduardo + Jesse", sugg: true, status: "later" },
+      { what: "Meta ads plan + budget proposal for a vote", who: "Matt", status: "next" },
+    ]},
+    { name: "Build the hype", from: "2027-01-13", to: "2027-01-25", tasks: [
+      { what: "Pitch the chosen song to Spotify editorial", note: "In Spotify for Artists once the upload appears. Latest Jan 19", who: "TBD (S4A admin)", status: "later", due: "Jan 19" },
+      { what: "Announce release + pre-save link", who: "Yanni or Jesse", sugg: true, status: "later" },
+      { what: "3–5 teasers cut from studio + live footage", note: "Captions ready on the Voice tab", who: "Jesse (or TBD)", sugg: true, status: "later" },
+      { what: "Independent playlist curator list + pitches", note: "Claude drafts, band approves before anything is sent", who: "Matt", status: "later" },
+      { what: "Small + college radio list + outreach", note: "Claude drafts, Yanni sends", who: "Yanni", sugg: true, status: "later" },
+      { what: "Tidy Instagram bio, link, highlights", who: "Yanni or Jesse", sugg: true, status: "later" },
+    ]},
+    { name: "Release week", from: "2027-01-26", to: "2027-02-01", tasks: [
+      { what: "Release-day posts + stories; everyone shares", who: "Everyone", status: "later", due: "Jan 26" },
+      { what: "Ads go live (if the vote passes)", who: "Matt", status: "later" },
+      { what: "Repost + thank every listener who tags us", note: "Band account plus everyone on their own accounts", who: "Yanni + everyone", status: "later" },
+    ]},
+    { name: "Keep it going", from: "2027-02-02", to: "2027-03-31", tasks: [
+      { what: "Guitar playthrough video(s)", who: "Matt + Clayton", status: "later" },
+      { what: "Weekly reels cut from the video + footage", who: "Clayton + Matt", sugg: true, status: "later" },
+      { what: "Shoot + release the music video (target March)", who: "Everyone · Eduardo on look", sugg: true, status: "later" },
+      { what: "Push the EP to new listeners in ads", who: "Matt", status: "later" },
+      { what: "Results check vs goals", who: "Everyone", status: "later", due: "Mar 31" },
+    ]},
+  ],
+};
+/* =============================================================================== */
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const days = Math.ceil((new Date(BOARD.release) - today) / 864e5);
+const d = s => new Date(s + "T00:00:00");
+const fmt = s => d(s).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+const statusLabel = { done: "Done", now: "Doing", next: "Up next", later: "Later", blocked: "Stuck", vote: "Needs vote" };
+
+document.getElementById("hero").innerHTML = `
+  <div>
+    <div class="kicker">My Undying Word · Release HQ</div>
+    <h1 class="display">${esc(BOARD.songs).replace("+", "<span>+</span>")}</h1>
+    <p class="sub">Two new songs, the first written by this lineup. One 2-song release.</p>
+  </div>
+  <div class="count"><div class="num display">${days > 0 ? days : days === 0 ? "TODAY" : "OUT"}</div>
+    <div class="lbl">${days > 0 ? `day${days === 1 ? "" : "s"} until release · ${esc(BOARD.releaseLabel)}` : days === 0 ? "release day" : "and streaming everywhere"}</div></div>`;
+
+document.getElementById("board").innerHTML = `
+  <div class="grid">
+    <div class="card"><h3 class="display">Key dates</h3>
+      ${BOARD.keyDates.map(k => `<div class="row ${k.hot ? "hot" : ""}"><b>${esc(k.what)}</b><em>${esc(k.when)}</em></div>`).join("")}
+    </div>
+    <div class="card"><h3 class="display">Goals by Mar 31</h3>
+      ${BOARD.goals.map(g => `<div class="goal"><div class="top"><b>${esc(g.what)}</b><span>${g.now} / ${g.target}</span></div>
+        <div class="bar"><i style="width:${Math.min(100, Math.round(g.now / g.target * 100))}%"></i></div>
+        ${g.note ? `<small class="faint">${esc(g.note)}</small>` : ""}</div>`).join("")}
+    </div>
+    <div class="card"><h3 class="display">Votes</h3>
+      ${BOARD.decided.map(v => `<div class="vote decided"><b>${esc(v.q)}</b><small>Decided ${esc(v.when)}</small></div>`).join("")}
+      ${BOARD.votes.map(v => `<div class="vote"><b>${esc(v.q)}</b><small>${esc(v.why)}</small></div>`).join("")}
+    </div>
+  </div>
+
+  <h2 class="section display">The plan</h2>
+  <p class="section-sub">Owners marked <span style="color:var(--warn)">*</span> are suggestions until the band agrees.</p>
+  <div class="phases">
+    ${BOARD.phases.map(p => {
+      const cls = today >= d(p.from) && today <= d(p.to) ? "current" : today > d(p.to) ? "past" : "";
+      return `<div class="phase ${cls}"><header><span class="display">${esc(p.name)}</span><span class="when">${fmt(p.from)} – ${fmt(p.to)}</span></header>
+        ${p.tasks.map(t => `<div class="task">
+          <div class="what"><b>${esc(t.what)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ""}</div>
+          <div class="who ${t.sugg ? "sugg" : ""}">${esc(t.who)}</div>
+          <div class="st"><span class="tag s-${t.status}">${statusLabel[t.status]}</span>${t.due ? `<span class="due">due ${esc(t.due)}</span>` : ""}</div>
+        </div>`).join("")}</div>`;
+    }).join("")}
+  </div>
+
+  <h2 class="section display">Weekly check-in · 10 minutes</h2>
+  <p class="section-sub">At rehearsal or lunch. Same four questions every week.</p>
+  <div class="checkin">
+    <div><div class="n display">01</div><b>What got done?</b><br><span class="dim">Mark it done on the board.</span></div>
+    <div><div class="n display">02</div><b>What's due this week?</b><br><span class="dim">One owner per task.</span></div>
+    <div><div class="n display">03</div><b>What's stuck?</b><br><span class="dim">Name it, and name who unsticks it.</span></div>
+    <div><div class="n display">04</div><b>What needs a vote?</b><br><span class="dim">3 of 5 decides.</span></div>
+  </div>`;
+
+document.getElementById("updated").textContent = "Last updated " + BOARD.updated;
+
+/* Tabs: each one has its own link (#board, #brainstorm, #voice) so it can be shared directly. */
+const tabs = [...document.querySelectorAll('[role="tab"]')];
+function show(id) {
+  if (!document.getElementById(id)) id = "board";
+  tabs.forEach(b => b.setAttribute("aria-selected", String(b.dataset.tab === id)));
+  document.querySelectorAll(".panel").forEach(p => (p.hidden = p.id !== id));
+}
+tabs.forEach(b => b.addEventListener("click", () => { show(b.dataset.tab); try { history.replaceState(null, "", "#" + b.dataset.tab); } catch (e) {} }));
+show(location.hash.slice(1));
+</script>
+</body>
+</html>
