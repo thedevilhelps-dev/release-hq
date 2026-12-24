@@ -48,6 +48,7 @@
   .row { display: flex; justify-content: space-between; gap: 10px; padding: 7px 0; border-top: 1px solid var(--line); }
   .row:first-of-type { border-top: 0; }
   .row b { font-weight: 600; } .row em { font-style: normal; color: var(--dim); white-space: nowrap; }
+  .row.stack { flex-direction: column; gap: 2px; } .row.stack em { white-space: normal; }
   .row.hot em { color: var(--ember); font-weight: 600; }
   .goal { margin: 8px 0 14px; } .goal .top { display: flex; justify-content: space-between; font-size: 13px; }
   .bar { height: 8px; background: #2a2423; border-radius: 99px; overflow: hidden; margin-top: 6px; }
@@ -66,7 +67,7 @@
   .phase.past { opacity: .6; }
   .phase header { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin-bottom: 6px; padding-right: 110px; }
   .phase header .display { font-size: 26px; } .phase header .when { color: var(--dim); font-size: 12px; }
-  .task { display: grid; grid-template-columns: 1fr 150px 100px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
+  .task { display: grid; grid-template-columns: 1fr 110px; gap: 12px; align-items: center; padding: 9px 0; border-top: 1px solid var(--line); }
   .task .what b { font-weight: 600; } .task .what small { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
   .task .who { color: var(--dim); font-size: 12px; } .task .who.sugg::after { content: " *"; color: var(--warn); }
   .task .st { text-align: right; } .task .due { color: var(--ember); font-size: 11px; font-weight: 600; display: block; margin-top: 2px; }
@@ -131,6 +132,7 @@
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="board" aria-selected="true">Release Board</button>
     <button role="tab" data-tab="calendar" aria-selected="false">Calendar</button>
+    <button role="tab" data-tab="marketing" aria-selected="false">Marketing Plan</button>
     <button role="tab" data-tab="brainstorm" aria-selected="false">Brainstorm</button>
     <button role="tab" data-tab="voice" aria-selected="false">Voice + Captions</button>
   </nav>
@@ -140,6 +142,175 @@
 
   <!-- ========================= TAB 2: CALENDAR (built from BOARD.calendar) ========================= -->
   <section class="panel" id="calendar" role="tabpanel" hidden></section>
+
+  <!-- ========================= TAB: MARKETING PLAN (static HTML) ========================= -->
+  <section class="panel" id="marketing" role="tabpanel" hidden>
+    <p class="note" style="margin-top:18px">Draft for the band · <b>Jan 26 – Apr 30, 2027</b>. Nothing gets spent until there's a 3-of-5 vote. Research checked Dec 24, 2026; sources at the bottom.</p>
+
+    <div class="grid">
+      <div class="card" style="grid-column: 1 / -1"><h3 class="display">The strategy: drop it, then keep promoting it</h3>
+        <p>Release day is where the push starts, not where it ends. We have two new songs and an EP most people haven't heard. For 14 weeks, we keep putting them in front of new people instead of hoping one week does it all.</p>
+        <ul>
+          <li><b>Most of the footage is already shot.</b> Seven shows and sessions since May. The first job is finding what's usable and editing it, not filming more.</li>
+          <li><b>Every show is an ad moment.</b> Three shows before April means three chances to reach new people nearby.</li>
+          <li><b>Make things we're proud of, then cut them up.</b> One music video plus playthroughs and live footage can feed months of posts.</li>
+          <li><b>Put money only behind what's already working.</b> Post first, then pay to boost the clips people actually watch.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section display">How it works</h2>
+    <p class="section-sub">The whole machine in four steps.</p>
+    <div class="steps">
+      <div class="step"><div class="n display">01</div><div><h4>Cut it</h4><p>Turn the footage we already have into short clips: song moments, live energy, behind the scenes. Without clips, nothing else works.</p></div><div class="mins">Editing</div></div>
+      <div class="step"><div class="n display">02</div><div><h4>Get it seen</h4><p>We post 3 times a week. Ads then take our best posts to new people: near our shows, and people who like bands that sound like us.</p></div><div class="mins">Posts + ads</div></div>
+      <div class="step"><div class="n display">03</div><div><h4>Turn viewers into fans</h4><p>The goal is a <b style="color:var(--ink)">follow</b> on Instagram and a <b style="color:var(--ink)">follow or save</b> on Spotify. People who follow us on Spotify get our new releases in their Release Radar.</p></div><div class="mins">Follows</div></div>
+      <div class="step"><div class="n display">04</div><div><h4>Bring them closer</h4><p>We show more to people who already watched (that's "re-targeting"): the full song, the next show, merch. That's how a viewer ends up at a show.</p></div><div class="mins">Shows + merch</div></div>
+    </div>
+
+    <h2 class="section display">The scoreboard</h2>
+    <p class="section-sub">Four numbers, checked at the weekly check-in.</p>
+    <div class="checkin">
+      <div><div class="n display">IG</div><b>Instagram followers</b><br><span class="dim">442 now · goal 1,000 by Mar 31.</span></div>
+      <div><div class="n display">28D</div><b>Spotify streams, last 28 days</b><br><span class="dim">Goal 1,000. That unlocks Spotify's Showcase ads.</span></div>
+      <div><div class="n display">ML</div><b>Spotify monthly listeners</b><br><span class="dim">141 listeners in 2026 Wrapped. Track the trend.</span></div>
+      <div><div class="n display">$</div><b>Cost per new follower</b><br><span class="dim">From the ads. Tells us which clips are worth paying for.</span></div>
+    </div>
+
+    <h2 class="section display">Month by month</h2>
+    <div class="phases">
+      <div class="phase"><header><span class="display">Launch</span><span class="when">Jan 26 – Feb 8</span></header>
+        <div class="task"><div class="what"><b>Release-day push</b><small>Everyone posts and shares from their own accounts, and we repost every tag.</small></div><div class="st"><span class="tag s-later">Jan 26</span></div></div>
+        <div class="task"><div class="what"><b>Build the clip library</b><small>Gather everyone's footage in Drive, see what's usable, then cut 20+ short clips, ideally before Jan 26, so posts and ads never run dry.</small></div><div class="st"><span class="tag s-next">Start now</span></div></div>
+        <div class="task"><div class="what"><b>First ad test</b><small>3–4 short clips, Chicago + Midwest. Find which clip gets the cheapest follows.</small></div><div class="st"><span class="tag s-vote">Needs vote</span></div></div>
+        <div class="task"><div class="what"><b>Pitch independent playlist curators</b><small>Start with SubmitHub's free credits. Claude drafts, the band approves before anything is sent.</small></div><div class="st"><span class="tag s-later">Later</span></div></div>
+      </div>
+      <div class="phase"><header><span class="display">Live Wire</span><span class="when">Feb 9 – Feb 22</span></header>
+        <div class="task"><div class="what"><b>Show promo near the venue</b><small>The week before Feb 12: ads to people around Chicago, plus the flyer from No Future's guitarist.</small></div><div class="st"><span class="tag s-later">Feb 5–12</span></div></div>
+      </div>
+      <div class="phase"><header><span class="display">Shows + video</span><span class="when">Feb 23 – Mar 21</span></header>
+        <div class="task"><div class="what"><b>Route 20 promo (Sturtevant, WI)</b><small>A new crowd. Ads to people around Racine, Kenosha and Milwaukee the week before Mar 5.</small></div><div class="st"><span class="tag s-later">Feb 26 – Mar 5</span></div></div>
+        <div class="task"><div class="what"><b>Goat Village promo (Norridge)</b><small>Yanni's home turf. Ads to the northwest side and suburbs the week before Mar 12.</small></div><div class="st"><span class="tag s-later">Mar 5–12</span></div></div>
+        <div class="task"><div class="what"><b>Music video release</b><small>The biggest content moment. Cut it into 8–10 clips for the weeks after.</small></div><div class="st"><span class="tag s-later">Target March</span></div></div>
+        <div class="task"><div class="what"><b>Check Spotify Showcase eligibility</b><small>Once we pass 1,000 streams in 28 days, decide whether a Showcase campaign is worth it.</small></div><div class="st"><span class="tag s-later">When we hit 1k</span></div></div>
+      </div>
+      <div class="phase"><header><span class="display">Keep it going</span><span class="when">Mar 22 – Apr 30</span></header>
+        <div class="task"><div class="what"><b>Results check vs goals</b><small>What worked, what didn't, and where the rest of the budget goes.</small></div><div class="st"><span class="tag s-later">Mar 31</span></div></div>
+        <div class="task"><div class="what"><b>Spend more on the winners</b><small>Put the remaining budget behind the 2–3 clips with the cheapest follows.</small></div><div class="st"><span class="tag s-later">April</span></div></div>
+        <div class="task"><div class="what"><b>Push the EP to new fans</b><small>Show the EP songs to people who already watched or followed for the new release.</small></div><div class="st"><span class="tag s-later">April</span></div></div>
+        <div class="task"><div class="what"><b>Plan what's next</b><small>The April show with Porcupine (if booked), and the next song to release.</small></div><div class="st"><span class="tag s-later">April</span></div></div>
+      </div>
+    </div>
+
+    <h2 class="section display">The content engine</h2>
+    <div class="grid">
+      <div class="card"><h3 class="display">Rhythm</h3>
+        <div class="row"><b>Reels</b><em>2 a week</em></div>
+        <div class="row"><b>Photo or carousel</b><em>1 a week</em></div>
+        <div class="row"><b>Stories</b><em>Show days + release week</em></div>
+      </div>
+      <div class="card"><h3 class="display">Five kinds of posts</h3>
+        <ul>
+          <li><b>Song moments:</b> a lyric hook over a clip (captions on the Voice tab)</li>
+          <li><b>Playthroughs:</b> guitar, bass and drum cams</li>
+          <li><b>Live:</b> energy, crowd, the breakdowns</li>
+          <li><b>Behind the scenes:</b> Bricktop studio footage, rehearsals</li>
+          <li><b>Scene:</b> shout out the bands we play with, and the flyers</li>
+        </ul>
+      </div>
+      <div class="card"><h3 class="display">Footage to check</h3>
+        <div class="row stack"><b>Fort Knox</b><em>May 22, 2026 · in Drive</em></div>
+        <div class="row stack"><b>Cobra Lounge debut</b><em>May 23, 2026 · in Drive</em></div>
+        <div class="row stack"><b>Casa Cafe</b><em>Jun 20, 2026 · not in Drive yet</em></div>
+        <div class="row stack"><b>Live Wire</b><em>Oct 1, 2026 · not in Drive yet</em></div>
+        <div class="row stack"><b>Healer, Indianapolis</b><em>Oct 30, 2026 · not in Drive yet</em></div>
+        <div class="row stack"><b>Bricktop Studios (tracking)</b><em>Nov 10, 2026 · in Drive</em></div>
+        <div class="row stack"><b>Reggie's, Chicago</b><em>Nov 12, 2026 · not in Drive yet</em></div>
+        <div class="row stack"><b>Rehearsals</b><em>Drive · Videos + Photos</em></div>
+        <small class="faint">We don't know yet what's usable from each one. Everyone: check your phones and upload anything good to Drive, so whoever edits can find it all in one place.</small>
+      </div>
+    </div>
+
+    <h2 class="section display">Ads game plan</h2>
+    <p class="section-sub">What's changed in Meta ads since 2021.</p>
+    <div class="grid">
+      <div class="card"><h3 class="display">Campaign A · Followers</h3>
+        <p><b>Traffic</b> objective, with the <b>Instagram profile</b> as the destination, optimized for profile visits. Meta reports visits, not follows, so we track the follow rate ourselves. <span class="faint">[1][2]</span></p>
+        <p class="dim">Rough benchmark from musicians: <b style="color:var(--ink)">$0.50–$2 per follower.</b> These are anecdotes, not official numbers. <span class="faint">[3][4]</span></p>
+      </div>
+      <div class="card"><h3 class="display">Campaign B · Warm up + re-target</h3>
+        <p>Run video-view ads on the Reels to build an audience of people who watched. Then show the people who watched most of a clip a "listen on Spotify" ad or the next show.</p>
+        <p class="dim">Exclude our current followers so we're only paying for new people. Excluding custom audiences still works. <span class="faint">[5]</span></p>
+      </div>
+      <div class="card"><h3 class="display">Targeting in 2026</h3>
+        <p><b>Location and minimum age are close to the only hard limits left.</b> Interests are now suggestions that Meta's automated targeting (Advantage+) can go beyond. <span class="faint">[5][6]</span></p>
+        <ul>
+          <li>Use <b>location</b> on purpose: Chicago, plus a ring around each show city</li>
+          <li>Seed interests with <b>10 "sounds like" bands</b>, picked by the band</li>
+          <li>Let the creative do the targeting: the first second has to say "metalcore"</li>
+        </ul>
+        <p class="faint">Sources disagree on the dates of these changes. Confirm in Ads Manager before launching.</p>
+      </div>
+      <div class="card"><h3 class="display">Testing</h3>
+        <ul>
+          <li>Run 3–4 clips at once, with the same audience and the same budget</li>
+          <li>After about 3–4 days, pause the losers and keep the winners</li>
+          <li>Swap in a fresh clip every week or two</li>
+          <li>Small, steady budgets beat one big burst</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2 class="section display">Spotify</h2>
+    <div class="grid">
+      <div class="card"><h3 class="display">Before release</h3>
+        <ul>
+          <li><b>Editorial pitch by Jan 19.</b> Pitching at least 7 days early also puts the song in our followers' Release Radar. <span class="faint">[7]</span></li>
+          <li><b>One song per release.</b> Editors might pick the other one anyway. <span class="faint">[7]</span></li>
+          <li><b>Pre-save: use DistroKid's link.</b> Spotify's own pre-save pages (Countdown Pages) are only for EPs and albums and need about 3,000 active listeners. <span class="faint">[8]</span></li>
+        </ul>
+      </div>
+      <div class="card"><h3 class="display">Paid Spotify tools</h3>
+        <div class="row stack"><b>Showcase</b><em style="color:var(--warn)">Unlocks at 1k streams / 28 days</em></div>
+        <div class="row stack"><b>Marquee</b><em>Needs 5,000 monthly active listeners</em></div>
+        <div class="row stack"><b>Discovery Mode</b><em>Not yet: big thresholds + 30% royalty cut</em></div>
+        <small class="faint">Showcase and Marquee: Spotify's own help pages [9]. Discovery Mode: third-party guides [10].</small>
+      </div>
+      <div class="card"><h3 class="display">Independent curators</h3>
+        <ul>
+          <li><b>SubmitHub:</b> free standard credits; premium credits are about $1 each</li>
+          <li><b>Groover:</b> about €2 per curator, refunded if there's no reply within 7 days</li>
+          <li>Neither one guarantees a playlist add. Pick curators who actually play metalcore</li>
+        </ul>
+        <small class="faint">[11] Pricing comes from a competitor's comparison, so check before buying.</small>
+      </div>
+    </div>
+
+    <h2 class="section display">Budget options · needs a 3-of-5 vote</h2>
+    <p class="section-sub">The band fund is at $0 after paying Pete, so this would come from people chipping in or from merch sales at shows.</p>
+    <div class="checkin">
+      <div><div class="n display">$0</div><b>Organic only</b><br><span class="dim">3 posts a week, SubmitHub free credits, show promo through tags. Slow growth, mostly from shows.</span></div>
+      <div><div class="n display">~$150</div><b>Starter</b><br><span class="dim">About $100 on Meta (launch + 3 shows) and $50 on curators. At $0.50–$2 a follower, that's roughly 50–200 new followers from ads.</span></div>
+      <div><div class="n display">~$300</div><b>Push</b><br><span class="dim">About $230 on Meta and $70 on curators. Roughly 115–460 new followers from ads.</span></div>
+    </div>
+    <p class="note" style="margin-top:14px"><b>The honest math:</b> getting to 1,000 means about 560 new followers. Even the $300 option probably won't get there with ads alone, so posting and shows have to carry a lot of it. Ads speed things up; content is what actually drives it. The Vice Playlist Project entries ($10 each) are separate and already approved.</p>
+
+    <h2 class="section display">Sources</h2>
+    <p class="section-sub">Checked Dec 24, 2026. Platform rules change, so double-check before spending.</p>
+    <ol class="dim" style="font-size:12px;line-height:1.7;padding-left:20px;margin:0">
+      <li><a style="color:var(--dim)" href="https://developers.facebook.com/documentation/ads-commerce/marketing-api/ad-creative/profile-visit-ads/multidestination-profile-visit">Meta: profile visit ads (Marketing API)</a></li>
+      <li><a style="color:var(--dim)" href="https://www.facebook.com/business/help/826346204558416">Meta Business Help: Instagram profile visits</a></li>
+      <li><a style="color:var(--dim)" href="https://app.song.so/blog/instagram-follower-campaign-1-percent-rule">song.so: Instagram follower campaigns</a> (third-party)</li>
+      <li><a style="color:var(--dim)" href="https://notnoise.co/blog/instagram-ads-for-musicians">notnoise: Instagram ads for musicians, 2026</a> (third-party)</li>
+      <li><a style="color:var(--dim)" href="https://33genesisroad.com/meta-ads-targeting-2026/">Meta ads targeting in 2026: what changed</a> (third-party)</li>
+      <li><a style="color:var(--dim)" href="https://www.1clickreport.com/blog/advantage-plus-detailed-targeting-2026-guide">Advantage+ detailed targeting guide</a> (third-party)</li>
+      <li><a style="color:var(--dim)" href="https://support.spotify.com/de-en/artists/article/pitching-music-to-playlist-editors">Spotify: pitching music to playlist editors</a></li>
+      <li><a style="color:var(--dim)" href="https://support.spotify.com/us/artists/article/getting-started-with-countdown-pages-on-spotify/">Spotify: getting started with Countdown Pages</a></li>
+      <li><a style="color:var(--dim)" href="https://support.spotify.com/us/artists/article/getting-started-with-campaign-tools/">Spotify: getting started with Marquee and Showcase</a></li>
+      <li><a style="color:var(--dim)" href="https://notnoise.co/blog/spotify-marquee-vs-showcase-vs-discovery-mode">notnoise: Marquee vs Showcase vs Discovery Mode</a> (third-party)</li>
+      <li><a style="color:var(--dim)" href="https://dynamoi.com/vs/groover-vs-submithub">Dynamoi: Groover vs SubmitHub</a> (third-party, a competitor)</li>
+    </ol>
+  </section>
 
   <!-- ========================= TAB 2: BRAINSTORM ========================= -->
   <section class="panel" id="brainstorm" role="tabpanel" hidden>
@@ -175,7 +346,6 @@
           <li><b>Music video:</b> the concept (or 2 finalists), which song, and a target date</li>
           <li><b>Playthrough:</b> which song, Matt + Clayton together or separately</li>
           <li><b>3 teasers</b> for Jan 13–25, from footage we already have</li>
-          <li><b>Owners:</b> one name per item</li>
           <li><b>Logistics votes</b> from step 6</li>
         </ul>
       </div>
@@ -219,7 +389,7 @@
       </div>
     </div>
 
-    <h2 class="section display">Rules for social</h2>
+    <h2 class="section display">Guidelines for social</h2>
     <div class="checkin">
       <div><div class="n display">01</div><b>Lead with a line</b><br><span class="dim">A lyric or a reversal first, then the facts.</span></div>
       <div><div class="n display">02</div><b>Under ~100 characters</b><br><span class="dim">Instagram cuts the caption off around there.</span></div>
@@ -297,47 +467,47 @@ const BOARD = {
     { q: "Goat Village (Mar 12): take the 4th slot?", why: "Jesse: 4th is safe since it's Yanni's home turf. The other option is offering it to George." },
     { q: "Move band chat to Discord?", why: "Optional. One channel per topic beats text threads." },
   ],
-  // status: done | now | next | later | blocked | vote      sugg: true = suggested owner, not agreed yet
+  // status: done | now | next | later | blocked | vote      No owner names: the band decides who does what as it comes up.
   phases: [
     { name: "Lock it in", from: "2026-12-21", to: "2027-01-03", tasks: [
-      { what: "Answer: upload early (Jan 8–9)?", who: "Everyone", status: "now" },
-      { what: "Pick an art direction", note: "Concepts so far: Jesse's clock and dead-hand-holding-a-pawn ideas, Yanni's long road and weapon. Say specifically what you like and don't", who: "Everyone", status: "now" },
-      { what: "Creative brainstorm", note: "Artist first: pick the ideas we want to make. See the Brainstorm tab", who: "Everyone", status: "next" },
-      { what: "Pick the music video concept + which song gets it", note: "Leads so far: Jesse's Fiverr animator, and a photographer who wants to shoot one", who: "Band vote", status: "vote" },
-      { what: "Pick which song to pitch to Spotify editorial", who: "Band vote", status: "vote" },
-      { what: "Pick the playthrough song", who: "Matt + Clayton", status: "next" },
-      { what: "Confirm credits, titles, lyrics for release metadata", note: "Lyrics for both songs are in the group chat (Dec 19)", who: "Yanni", sugg: true, status: "next" },
-      { what: "Monthly rehearsal calendar + room booking", note: "Clayton, Jesse and Eduardo asked for it. Dec 19 fell through when the room wasn't booked", who: "TBD", status: "next" },
-      { what: "Enter CONTAINED in Vice's Playlist Project", note: "$10 per category, 5 categories. Check the deadline", who: "Eduardo", sugg: true, status: "next" },
+      { what: "Answer: upload early (Jan 8–9)?", status: "now" },
+      { what: "Pick an art direction", note: "Concepts so far: Jesse's clock and dead-hand-holding-a-pawn ideas, Yanni's long road and weapon. Say specifically what you like and don't", status: "now" },
+      { what: "Creative brainstorm", note: "Artist first: pick the ideas we want to make. See the Brainstorm tab", status: "next" },
+      { what: "Pick the music video concept + which song gets it", note: "Leads so far: Jesse's Fiverr animator, and a photographer who wants to shoot one", status: "vote" },
+      { what: "Pick which song to pitch to Spotify editorial", status: "vote" },
+      { what: "Pick the playthrough song", status: "next" },
+      { what: "Confirm credits, titles, lyrics for release metadata", note: "Lyrics for both songs are in the group chat (Dec 19)", status: "next" },
+      { what: "Monthly rehearsal calendar + room booking", note: "Clayton, Jesse and Eduardo asked for it. Dec 19 fell through when the room wasn't booked", status: "next" },
+      { what: "Enter CONTAINED in Vice's Playlist Project", note: "$10 per category, 5 categories. Check the deadline", status: "next" },
     ]},
     { name: "Art + upload", from: "2027-01-04", to: "2027-01-12", tasks: [
-      { what: "Final cover art for the 2-song release", note: "At risk: Eduardo is swamped through the holidays, and Jesse is sketching backups", who: "Eduardo · Jesse backup", status: "now", due: "Jan 12" },
-      { what: "Upload the 2-song release to DistroKid", note: "Aim for Jan 8–9; hard deadline Jan 12. Jesse has the DistroKid login", who: "Jesse", sugg: true, status: "next", due: "Jan 12" },
-      { what: "Spotify Canvas loops (optional)", note: "Short looping visuals; can reuse art or studio footage", who: "Eduardo + Jesse", sugg: true, status: "later" },
-      { what: "Meta ads plan + budget proposal for a vote", note: "The band fund is at $0 after paying Pete (Dec 11)", who: "Matt", status: "next" },
+      { what: "Final cover art for the 2-song release", note: "At risk: Eduardo is swamped through the holidays, and Jesse is sketching backups", status: "now", due: "Jan 12" },
+      { what: "Upload the 2-song release to DistroKid", note: "Aim for Jan 8–9; hard deadline Jan 12. Jesse has the DistroKid login", status: "next", due: "Jan 12" },
+      { what: "Spotify Canvas loops (optional)", note: "Short looping visuals; can reuse art or studio footage", status: "later" },
+      { what: "Meta ads plan + budget proposal for a vote", note: "The band fund is at $0 after paying Pete (Dec 11)", status: "next" },
     ]},
     { name: "Build the hype", from: "2027-01-13", to: "2027-01-25", tasks: [
-      { what: "Pitch the chosen song to Spotify editorial", note: "In Spotify for Artists once the upload appears. Latest Jan 19", who: "Jesse (S4A admin)", sugg: true, status: "later", due: "Jan 19" },
-      { what: "New band photo with all five", note: "For Spotify (one photo becomes both header and icon, so stand close) and socials", who: "TBD", status: "later" },
-      { what: "Announce release + pre-save link", who: "Yanni or Jesse", sugg: true, status: "later" },
-      { what: "3–5 teasers cut from studio + live footage", note: "Captions ready on the Voice tab", who: "Jesse (or TBD)", sugg: true, status: "later" },
-      { what: "Independent playlist curator list + pitches", note: "Claude drafts, band approves before anything is sent", who: "Matt", status: "later" },
-      { what: "Small + college radio list + outreach", note: "Claude drafts, Yanni sends", who: "Yanni", sugg: true, status: "later" },
-      { what: "Tidy Instagram bio, link, highlights", who: "Yanni or Jesse", sugg: true, status: "later" },
+      { what: "Pitch the chosen song to Spotify editorial", note: "In Spotify for Artists once the upload appears. Latest Jan 19", status: "later", due: "Jan 19" },
+      { what: "New band photo with all five", note: "For Spotify (one photo becomes both header and icon, so stand close) and socials", status: "later" },
+      { what: "Announce release + pre-save link", status: "later" },
+      { what: "3–5 teasers cut from studio + live footage", note: "Captions ready on the Voice tab", status: "later" },
+      { what: "Independent playlist curator list + pitches", note: "Claude drafts, band approves before anything is sent", status: "later" },
+      { what: "Small + college radio list + outreach", note: "Claude drafts, band approves before anything is sent", status: "later" },
+      { what: "Tidy Instagram bio, link, highlights", status: "later" },
     ]},
     { name: "Release week", from: "2027-01-26", to: "2027-02-01", tasks: [
-      { what: "Release-day posts + stories; everyone shares", who: "Everyone", status: "later", due: "Jan 26" },
-      { what: "Ads go live (if the vote passes)", who: "Matt", status: "later" },
-      { what: "Repost + thank every listener who tags us", note: "Band account plus everyone on their own accounts", who: "Yanni + everyone", status: "later" },
+      { what: "Release-day posts + stories; everyone shares", status: "later", due: "Jan 26" },
+      { what: "Ads go live (if the vote passes)", status: "later" },
+      { what: "Repost + thank every listener who tags us", note: "Band account plus everyone on their own accounts", status: "later" },
     ]},
     { name: "Keep it going", from: "2027-02-02", to: "2027-03-31", tasks: [
-      { what: "Play PAWNS + GUNSLINGER live; refresh the set order", note: "Shows Feb 12, Mar 5, Mar 12. See the Calendar tab", who: "Everyone", status: "later", due: "Feb 12" },
-      { what: "EPK (press kit) for venues and promoters", who: "Clayton", sugg: true, status: "later" },
-      { what: "Guitar playthrough video(s)", who: "Matt + Clayton", status: "later" },
-      { what: "Weekly reels cut from the video + footage", who: "Jesse", sugg: true, status: "later" },
-      { what: "Shoot + release the music video (target March)", who: "Everyone · Eduardo on look", sugg: true, status: "later" },
-      { what: "Push the EP to new listeners in ads", who: "Matt", status: "later" },
-      { what: "Results check vs goals", who: "Everyone", status: "later", due: "Mar 31" },
+      { what: "Play PAWNS + GUNSLINGER live; refresh the set order", note: "Shows Feb 12, Mar 5, Mar 12. See the Calendar tab", status: "later", due: "Feb 12" },
+      { what: "EPK (press kit) for venues and promoters", status: "later" },
+      { what: "Guitar playthrough video(s)", status: "later" },
+      { what: "Weekly reels cut from the video + footage", status: "later" },
+      { what: "Shoot + release the music video (target March)", status: "later" },
+      { what: "Push the EP to new listeners in ads", status: "later" },
+      { what: "Results check vs goals", status: "later", due: "Mar 31" },
     ]},
   ],
 };
@@ -384,14 +554,13 @@ document.getElementById("board").innerHTML = `
   </div>
 
   <h2 class="section display">The plan</h2>
-  <p class="section-sub">Owners marked <span style="color:var(--warn)">*</span> are suggestions until the band agrees.</p>
+  <p class="section-sub">No names on purpose. We decide who takes what together, as it comes up.</p>
   <div class="phases">
     ${BOARD.phases.map(p => {
       const cls = today >= d(p.from) && today <= d(p.to) ? "current" : today > d(p.to) ? "past" : "";
       return `<div class="phase ${cls}"><header><span class="display">${esc(p.name)}</span><span class="when">${fmt(p.from)} – ${fmt(p.to)}</span></header>
         ${p.tasks.map(t => `<div class="task">
           <div class="what"><b>${esc(t.what)}</b>${t.note ? `<small>${esc(t.note)}</small>` : ""}</div>
-          <div class="who ${t.sugg ? "sugg" : ""}">${esc(t.who)}</div>
           <div class="st"><span class="tag s-${t.status}">${statusLabel[t.status]}</span>${t.due ? `<span class="due">due ${esc(t.due)}</span>` : ""}</div>
         </div>`).join("")}</div>`;
     }).join("")}
@@ -401,7 +570,7 @@ document.getElementById("board").innerHTML = `
   <p class="section-sub">At rehearsal or lunch. Same four questions every week.</p>
   <div class="checkin">
     <div><div class="n display">01</div><b>What got done?</b><br><span class="dim">Mark it done on the board.</span></div>
-    <div><div class="n display">02</div><b>What's due this week?</b><br><span class="dim">One owner per task.</span></div>
+    <div><div class="n display">02</div><b>What's due this week?</b><br><span class="dim">Decide together who's taking what.</span></div>
     <div><div class="n display">03</div><b>What's stuck?</b><br><span class="dim">Name it, and name who unsticks it.</span></div>
     <div><div class="n display">04</div><b>What needs a vote?</b><br><span class="dim">3 of 5 decides.</span></div>
   </div>`;
