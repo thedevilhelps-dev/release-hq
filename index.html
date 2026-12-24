@@ -202,7 +202,7 @@
           <li><b>Alive but dead:</b> hollow graves, dead men standing</li>
           <li><b>Will vs. fate:</b> defiance, refusing to break</li>
           <li><b>Us vs. them:</b> a collective <i>we</i> against a selfish <i>they</i></li>
-          <li><b>Disease:</b> in IFSNTBT <i>and</i> PAWNS, a thread from the EP to the new release</li>
+          <li><b>Breath:</b> in almost every song, from "I can see my own breath" (CONTAINED) to "Don't breathe, I'm the only one alive" (GUNSLINGER). A thread from the EP to the new release</li>
         </ul>
       </div>
       <div class="card"><h3 class="display">Signature move: the reversal</h3>
@@ -234,17 +234,20 @@
     <h2 class="section display">Draft captions</h2>
     <p class="note">Drafts for the band to react to. Nothing gets posted until the band approves it.</p>
     <div class="captions">
-      <div class="post"><div class="art"><span>The dark is cold. Our will is our only torch.</span></div><div class="body"><div class="label">01 · Announcement</div><p class="cap">PAWNS + GUNSLINGER, two new songs, out 1.26. Pre-save in bio.</p></div></div>
+      <div class="post"><div class="art"><span>The dark is cold. Our will is our only torch.</span></div><div class="body"><div class="label">01 · Announcement</div><p class="cap">THERE'S ONLY ONE END: PAWNS + GUNSLINGER, out 1.26. Pre-save in bio.</p></div></div>
       <div class="post"><div class="art"><span>Sift through the ashes. You'll find it all there.</span></div><div class="body"><div class="label">02 · Studio teaser</div><p class="cap">New music 1.26.</p></div></div>
       <div class="post"><div class="art"><span>Not all of us are meant to survive.</span></div><div class="body"><div class="label">03 · Countdown</div><p class="cap">PAWNS · 1.26</p></div></div>
-      <div class="post"><div class="art"><span>We were the disease. Now become it.</span></div><div class="body"><div class="label">04 · One week out</div><p class="cap">7 days. PAWNS + GUNSLINGER. <span class="faint">(Ties the EP to the new release.)</span></p></div></div>
+      <div class="post"><div class="art"><span>Let it consume you or take it to its knees.</span></div><div class="body"><div class="label">04 · One week out</div><p class="cap">7 days. PAWNS + GUNSLINGER.</p></div></div>
       <div class="post"><div class="art"><span>Two guitars. No way out.</span></div><div class="body"><div class="label">05 · Playthrough</div><p class="cap">PAWNS playthrough with Matt + Clayton.</p></div></div>
       <div class="post"><div class="art"><span>It's out.</span></div><div class="body"><div class="label">06 · Release day</div><p class="cap">PAWNS + GUNSLINGER, everywhere now. First songs from all five of us. Turn it up, then tell someone.</p></div></div>
       <div class="post"><div class="art"><span>We are all just prisoners of our own fate.</span></div><div class="body"><div class="label">07 · EP: IFSNTBT</div><p class="cap">If PAWNS hit, start here. IT FEELS SO NICE TO BE TRAPPED, on the EP. Link in bio.</p></div></div>
       <div class="post"><div class="art"><span>All for one is none for all.</span></div><div class="body"><div class="label">08 · EP: Contained</div><p class="cap">CONTAINED, from the EP.</p></div></div>
       <div class="post"><div class="art"><span>Spare no one.</span></div><div class="body"><div class="label">09 · Live clip</div><p class="cap">Live, Chicago.</p></div></div>
+      <div class="post"><div class="art"><span>Cut from the chamber.</span></div><div class="body"><div class="label">10 · GUNSLINGER teaser</div><p class="cap">GUNSLINGER · 1.26</p></div></div>
+      <div class="post"><div class="art"><span>Liar, imposter. Now the justified can speak.</span></div><div class="body"><div class="label">11 · GUNSLINGER countdown</div><p class="cap">GUNSLINGER, from THERE'S ONLY ONE END. Out 1.26.</p></div></div>
+      <div class="post"><div class="art"><span>Don't breathe. I'm the only one alive.</span></div><div class="body"><div class="label">12 · GUNSLINGER, release week</div><p class="cap">GUNSLINGER, out now. Link in bio.</p></div></div>
     </div>
-    <p class="section-sub" style="margin-top:16px"><b style="color:var(--warn)">Next:</b> GUNSLINGER captions, now that Yanni has shared the lyrics (Dec 19). And tell Matt which captions feel right and which feel off.</p>
+    <p class="section-sub" style="margin-top:16px"><b style="color:var(--warn)">Next:</b> Tell Matt which captions feel right and which feel off. If the band votes for "There Is," captions 01 and 11 change too.</p>
   </section>
 
   <div class="foot"><span id="updated"></span><span>Live at <a href="https://thedevilhelps-dev.github.io/release-hq/" style="color:var(--dim)">thedevilhelps-dev.github.io/release-hq</a> · Send changes to Matt</span></div>
@@ -357,7 +360,8 @@ const keyDates = cal.filter(e => e.key && !isPast(e));
 document.getElementById("hero").innerHTML = `
   <div>
     <div class="kicker">My Undying Word · Release HQ</div>
-    <h1 class="display">${esc(BOARD.songs).replace("+", "<span>+</span>")}</h1>
+    <h1 class="display">${esc(BOARD.title)}</h1>
+    <p class="sub display" style="font-size:24px;color:var(--ink)">${esc(BOARD.songs).replace("+", "<span style=\"color:var(--blood)\">+</span>")}</p>
   </div>
   <div class="count"><div class="num display">${days > 0 ? days : days === 0 ? "TODAY" : "OUT"}</div>
     <div class="lbl">${days > 0 ? `day${days === 1 ? "" : "s"} until release · ${esc(BOARD.releaseLabel)}` : days === 0 ? "release day" : "and streaming everywhere"}</div></div>`;
