@@ -99,6 +99,21 @@
   .post .cap { margin: 6px 0 0; } .post .cap b { font-weight: 600; }
   .note { border-left: 3px solid var(--warn); padding: 10px 14px; background: rgba(232,178,58,.06); border-radius: 0 8px 8px 0; color: var(--ink); margin: 0 0 14px; }
 
+  /* Calendar */
+  .month { margin-top: 26px; } .month:first-child { margin-top: 18px; }
+  .month h3 { font-size: 30px; margin: 0 0 8px; } .month h3 small { font-family: Inter, sans-serif; font-size: 12px; color: var(--dim); letter-spacing: 0; margin-left: 8px; }
+  .ev { display: grid; grid-template-columns: 64px 1fr auto; gap: 14px; align-items: center; padding: 10px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 8px; }
+  .ev .day { text-align: center; line-height: 1; } .ev .day .dow { font-size: 10px; font-weight: 700; letter-spacing: .14em; color: var(--dim); text-transform: uppercase; }
+  .ev .day .num { font-size: 32px; } .ev .day .rng { font-size: 11px; color: var(--dim); }
+  .ev .what b { font-weight: 600; } .ev .what small { display: block; color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .ev .side { text-align: right; } .ev .side .away { display: block; color: var(--dim); font-size: 11px; margin-top: 4px; white-space: nowrap; }
+  .ev.past { opacity: .5; } .ev.hot { border-color: var(--blood); } .ev.hot .day .num { color: var(--ember); }
+  .ev.undated .day .num { font-size: 22px; color: var(--faint); }
+  .t-release { color: var(--ember); } .t-deadline { color: var(--warn); } .t-show { color: var(--info); } .t-meet { color: var(--ink); } .t-done { color: var(--ok); } .t-maybe { color: var(--faint); }
+  .todayline { display: flex; align-items: center; gap: 10px; color: var(--ember); font-size: 10px; font-weight: 700; letter-spacing: .18em; margin: 4px 0 12px; }
+  .todayline::after { content: ""; flex: 1; height: 1px; background: var(--blood); }
+  @media (max-width: 640px) { .ev { grid-template-columns: 48px 1fr; } .ev .side { grid-column: 2; text-align: left; } .ev .side .away { display: inline; margin-left: 8px; } }
+
   .foot { margin-top: 26px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--faint); font-size: 12px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   @media (max-width: 640px) {
     .muw { padding: 18px; } .hero { grid-template-columns: 1fr; } .count { text-align: left; }
@@ -115,12 +130,16 @@
 
   <nav class="tabs" role="tablist">
     <button role="tab" data-tab="board" aria-selected="true">Release Board</button>
+    <button role="tab" data-tab="calendar" aria-selected="false">Calendar</button>
     <button role="tab" data-tab="brainstorm" aria-selected="false">Brainstorm</button>
     <button role="tab" data-tab="voice" aria-selected="false">Voice + Captions</button>
   </nav>
 
   <!-- ========================= TAB 1: RELEASE BOARD ========================= -->
   <section class="panel" id="board" role="tabpanel"></section>
+
+  <!-- ========================= TAB 2: CALENDAR (built from BOARD.calendar) ========================= -->
+  <section class="panel" id="calendar" role="tabpanel" hidden></section>
 
   <!-- ========================= TAB 2: BRAINSTORM ========================= -->
   <section class="panel" id="brainstorm" role="tabpanel" hidden>
@@ -147,7 +166,7 @@
         <div class="buckets"><span>Music video</span><span>Playthroughs</span><span>Short clips</span><span>Photo + art</span><span>Live + merch</span><span>Wild cards</span></div></div><div class="mins">20 min</div></div>
       <div class="step"><div class="n display">04</div><div><h4>Reality check</h4><p>For each idea still standing: Do we love it? What does it cost? Who makes it? <b style="color:var(--ink)">Can it be cut into 5+ short clips?</b> Then everyone gets 3 votes, and you can put more than one on an idea you love.</p></div><div class="mins">15 min</div></div>
       <div class="step"><div class="n display">05</div><div><h4>Decide</h4><p>Lock the checklist below. Anything you can't settle goes to a 3-of-5 vote right there.</p></div><div class="mins">15 min</div></div>
-      <div class="step"><div class="n display">06</div><div><h4>Logistics votes</h4><p>Upload early (Jan 8–9)? Keep Tue Jan 26 or move to Fri Jan 29? Which song to pitch to Spotify editorial? Discord?</p></div><div class="mins">10 min</div></div>
+      <div class="step"><div class="n display">06</div><div><h4>Logistics votes</h4><p>Upload early (Jan 8–9)? Which song to pitch to Spotify editorial? "There's" or "There Is" in the title? Discord?</p></div><div class="mins">10 min</div></div>
     </div>
 
     <div class="grid">
@@ -213,9 +232,9 @@
     </div>
 
     <h2 class="section display">Draft captions</h2>
-    <p class="note">Drafts for the band to react to. Nothing gets posted until the band approves it. These assume the Jan 26 date, so they'll change if the band votes to move it.</p>
+    <p class="note">Drafts for the band to react to. Nothing gets posted until the band approves it.</p>
     <div class="captions">
-      <div class="post"><div class="art"><span>The dark is cold. Our will is our only light.</span></div><div class="body"><div class="label">01 · Announcement</div><p class="cap">PAWNS + GUNSLINGER, two new songs, out 1.26. Pre-save in bio.</p></div></div>
+      <div class="post"><div class="art"><span>The dark is cold. Our will is our only torch.</span></div><div class="body"><div class="label">01 · Announcement</div><p class="cap">PAWNS + GUNSLINGER, two new songs, out 1.26. Pre-save in bio.</p></div></div>
       <div class="post"><div class="art"><span>Sift through the ashes. You'll find it all there.</span></div><div class="body"><div class="label">02 · Studio teaser</div><p class="cap">New music 1.26.</p></div></div>
       <div class="post"><div class="art"><span>Not all of us are meant to survive.</span></div><div class="body"><div class="label">03 · Countdown</div><p class="cap">PAWNS · 1.26</p></div></div>
       <div class="post"><div class="art"><span>We were the disease. Now become it.</span></div><div class="body"><div class="label">04 · One week out</div><p class="cap">7 days. PAWNS + GUNSLINGER. <span class="faint">(Ties the EP to the new release.)</span></p></div></div>
@@ -225,7 +244,7 @@
       <div class="post"><div class="art"><span>All for one is none for all.</span></div><div class="body"><div class="label">08 · EP: Contained</div><p class="cap">CONTAINED, from the EP.</p></div></div>
       <div class="post"><div class="art"><span>Spare no one.</span></div><div class="body"><div class="label">09 · Live clip</div><p class="cap">Live, Chicago.</p></div></div>
     </div>
-    <p class="section-sub" style="margin-top:16px"><b style="color:var(--warn)">Still needed:</b> GUNSLINGER lyrics, which aren't in Drive yet. Once they're uploaded, GUNSLINGER gets its own lines. And tell Matt which captions feel right and which feel off.</p>
+    <p class="section-sub" style="margin-top:16px"><b style="color:var(--warn)">Next:</b> GUNSLINGER captions, now that Yanni has shared the lyrics (Dec 19). And tell Matt which captions feel right and which feel off.</p>
   </section>
 
   <div class="foot"><span id="updated"></span><span>Live at <a href="https://thedevilhelps-dev.github.io/release-hq/" style="color:var(--dim)">thedevilhelps-dev.github.io/release-hq</a> · Send changes to Matt</span></div>
@@ -234,49 +253,69 @@
 <script>
 /* ===================== EDIT THIS BLOCK TO UPDATE THE BOARD ===================== */
 const BOARD = {
-  updated: "2026-12-21",
+  updated: "2026-12-24",
   release: "2027-01-26T00:00:00",
   releaseLabel: "Tue · Jan 26, 2027",
   songs: "PAWNS + GUNSLINGER",
-  keyDates: [
-    { what: "Creative brainstorm", when: "Next weekly meetup" },
-    { what: "Target upload (early)", when: "Jan 8–9" },
-    { what: "Art + DistroKid deadline", when: "Tue Jan 12", hot: true },
-    { what: "Spotify pitch, latest", when: "Tue Jan 19", hot: true },
-    { what: "Release day", when: "Tue Jan 26", hot: true },
-    { what: "Results check", when: "Wed Mar 31" },
+  title: "There's Only One End",
+  // Everything with a date lives here. It fills the Calendar tab, and items marked key: true also show in "Key dates".
+  // type: release | deadline | show | meet | done | maybe      Use `when` instead of `date` for items with no date yet.
+  calendar: [
+    { date: "2026-12-11", what: "Final mixes approved, Pete paid in full", type: "done" },
+    { date: "2026-12-19", what: "Band meeting: one 2-song release, out Jan 26", type: "done" },
+    { date: "2026-12-21", what: "Title locked: There's Only One End", type: "done" },
+    { when: "Next weekly meetup", what: "Creative brainstorm", note: "See the Brainstorm tab", type: "meet", key: true },
+    { date: "2027-01-08", end: "2027-01-09", what: "Target upload to DistroKid (early)", note: "Leaves more time for the Spotify editorial pitch", type: "deadline", key: true },
+    { date: "2027-01-12", what: "Final art + DistroKid upload deadline", type: "deadline", key: true, hot: true },
+    { date: "2027-01-19", what: "Spotify editorial pitch, latest", type: "deadline", key: true, hot: true },
+    { date: "2027-01-26", what: "Release day: There's Only One End", note: "PAWNS + GUNSLINGER, everywhere", type: "release", key: true, hot: true },
+    { date: "2027-02-12", what: "Show: Live Wire, Chicago", note: "4 bands. We play 2nd to last; No Future closes. How It Ends confirmed, Stolen Sun not yet. No Future's guitarist is doing the flyer", type: "show", key: true },
+    { date: "2027-03-05", what: "Show: Route 20, Sturtevant, WI", note: "Confirmed by email", type: "show", key: true },
+    { date: "2027-03-12", what: "Show: Goat Village, Norridge", note: "5 bands, including Melissa's band and John's debut (3rd). Our slot is probably 4th", type: "show", key: true },
+    { date: "2027-03-31", what: "Results check vs goals", type: "meet", key: true },
+    { when: "April, date TBD", what: "Show with Porcupine", note: "Yanni is emailing venues", type: "maybe" },
+    { when: "Date TBD", what: "Forever Deaf fest at Sleeping Village", note: "Yanni asked Nick about a slot (Dec 18)", type: "maybe" },
   ],
   goals: [
     { what: "Instagram followers", now: 442, target: 1000 },
     { what: "Playlist placements", now: 0, target: 5, note: "target is a placeholder; set it at the brainstorm" },
   ],
   decided: [
+    { q: "Final mixes approved; Pete paid in full", when: "Dec 11" },
     { q: "One 2-song release (not two separate singles)", when: "Dec 19" },
+    { q: "Release day: Tue Jan 26", when: "Dec 19, in person" },
+    { q: "Title: There's Only One End (no parentheses)", when: "Dec 21" },
+    { q: "Enter CONTAINED in Vice's Playlist Project ($10 each)", when: "Dec 23 · 4 yes in the chat" },
   ],
   votes: [
     { q: "Which song do we pitch to Spotify editorial?", why: "Spotify lets you pitch only one song per release." },
     { q: "Upload a few days early (Jan 8–9)?", why: "Buys more time for the Spotify editorial pitch." },
-    { q: "Keep Tuesday Jan 26, or move to Friday Jan 29?", why: "Fridays line up with New Music Friday + Release Radar." },
+    { q: "\"There's\" or \"There Is\" in the title?", why: "Jesse's mockup uses There Is (newspaper style avoids contractions in titles). Settle it before the art and upload." },
+    { q: "Goat Village (Mar 12): take the 4th slot?", why: "Jesse: 4th is safe since it's Yanni's home turf. The other option is offering it to George." },
     { q: "Move band chat to Discord?", why: "Optional. One channel per topic beats text threads." },
   ],
   // status: done | now | next | later | blocked | vote      sugg: true = suggested owner, not agreed yet
   phases: [
     { name: "Lock it in", from: "2026-12-21", to: "2027-01-03", tasks: [
-      { what: "Answer the logistics text (upload date + release day)", who: "Everyone", status: "now" },
+      { what: "Answer: upload early (Jan 8–9)?", who: "Everyone", status: "now" },
+      { what: "Pick an art direction", note: "Concepts so far: Jesse's clock and dead-hand-holding-a-pawn ideas, Yanni's long road and weapon. Say specifically what you like and don't", who: "Everyone", status: "now" },
       { what: "Creative brainstorm", note: "Artist first: pick the ideas we want to make. See the Brainstorm tab", who: "Everyone", status: "next" },
-      { what: "Pick the music video concept + which song gets it", who: "Band vote", status: "vote" },
+      { what: "Pick the music video concept + which song gets it", note: "Leads so far: Jesse's Fiverr animator, and a photographer who wants to shoot one", who: "Band vote", status: "vote" },
       { what: "Pick which song to pitch to Spotify editorial", who: "Band vote", status: "vote" },
       { what: "Pick the playthrough song", who: "Matt + Clayton", status: "next" },
-      { what: "Confirm credits, titles, lyrics for release metadata", note: "Includes getting GUNSLINGER lyrics into Drive", who: "Yanni", sugg: true, status: "next" },
+      { what: "Confirm credits, titles, lyrics for release metadata", note: "Lyrics for both songs are in the group chat (Dec 19)", who: "Yanni", sugg: true, status: "next" },
+      { what: "Monthly rehearsal calendar + room booking", note: "Clayton, Jesse and Eduardo asked for it. Dec 19 fell through when the room wasn't booked", who: "TBD", status: "next" },
+      { what: "Enter CONTAINED in Vice's Playlist Project", note: "$10 per category, 5 categories. Check the deadline", who: "Eduardo", sugg: true, status: "next" },
     ]},
     { name: "Art + upload", from: "2027-01-04", to: "2027-01-12", tasks: [
-      { what: "Final cover art for the 2-song release", who: "Eduardo", status: "now", due: "Jan 12" },
-      { what: "Upload the 2-song release to DistroKid", note: "Aim for Jan 8–9; hard deadline Jan 12", who: "TBD (account owner)", status: "next", due: "Jan 12" },
+      { what: "Final cover art for the 2-song release", note: "At risk: Eduardo is swamped through the holidays, and Jesse is sketching backups", who: "Eduardo · Jesse backup", status: "now", due: "Jan 12" },
+      { what: "Upload the 2-song release to DistroKid", note: "Aim for Jan 8–9; hard deadline Jan 12. Jesse has the DistroKid login", who: "Jesse", sugg: true, status: "next", due: "Jan 12" },
       { what: "Spotify Canvas loops (optional)", note: "Short looping visuals; can reuse art or studio footage", who: "Eduardo + Jesse", sugg: true, status: "later" },
-      { what: "Meta ads plan + budget proposal for a vote", who: "Matt", status: "next" },
+      { what: "Meta ads plan + budget proposal for a vote", note: "The band fund is at $0 after paying Pete (Dec 11)", who: "Matt", status: "next" },
     ]},
     { name: "Build the hype", from: "2027-01-13", to: "2027-01-25", tasks: [
-      { what: "Pitch the chosen song to Spotify editorial", note: "In Spotify for Artists once the upload appears. Latest Jan 19", who: "TBD (S4A admin)", status: "later", due: "Jan 19" },
+      { what: "Pitch the chosen song to Spotify editorial", note: "In Spotify for Artists once the upload appears. Latest Jan 19", who: "Jesse (S4A admin)", sugg: true, status: "later", due: "Jan 19" },
+      { what: "New band photo with all five", note: "For Spotify (one photo becomes both header and icon, so stand close) and socials", who: "TBD", status: "later" },
       { what: "Announce release + pre-save link", who: "Yanni or Jesse", sugg: true, status: "later" },
       { what: "3–5 teasers cut from studio + live footage", note: "Captions ready on the Voice tab", who: "Jesse (or TBD)", sugg: true, status: "later" },
       { what: "Independent playlist curator list + pitches", note: "Claude drafts, band approves before anything is sent", who: "Matt", status: "later" },
@@ -289,6 +328,8 @@ const BOARD = {
       { what: "Repost + thank every listener who tags us", note: "Band account plus everyone on their own accounts", who: "Yanni + everyone", status: "later" },
     ]},
     { name: "Keep it going", from: "2027-02-02", to: "2027-03-31", tasks: [
+      { what: "Play PAWNS + GUNSLINGER live; refresh the set order", note: "Shows Feb 12, Mar 5, Mar 12. See the Calendar tab", who: "Everyone", status: "later", due: "Feb 12" },
+      { what: "EPK (press kit) for venues and promoters", who: "Clayton", sugg: true, status: "later" },
       { what: "Guitar playthrough video(s)", who: "Matt + Clayton", status: "later" },
       { what: "Weekly reels cut from the video + footage", who: "Jesse", sugg: true, status: "later" },
       { what: "Shoot + release the music video (target March)", who: "Everyone · Eduardo on look", sugg: true, status: "later" },
@@ -305,6 +346,13 @@ const days = Math.ceil((new Date(BOARD.release) - today) / 864e5);
 const d = s => new Date(s + "T00:00:00");
 const fmt = s => d(s).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 const statusLabel = { done: "Done", now: "Doing", next: "Up next", later: "Later", blocked: "Stuck", vote: "Needs vote" };
+const typeLabel = { release: "Release", deadline: "Deadline", show: "Show", meet: "Band", done: "Done", maybe: "Maybe" };
+const dow = s => d(s).toLocaleDateString("en-US", { weekday: "short" });
+const whenText = e => !e.date ? e.when
+  : e.end ? `${dow(e.date)}–${dow(e.end)} ${fmt(e.date)}–${d(e.end).getDate()}` : `${dow(e.date)} ${fmt(e.date)}`;
+const cal = BOARD.calendar;
+const isPast = e => e.date && d(e.end || e.date) < today;
+const keyDates = cal.filter(e => e.key && !isPast(e));
 
 document.getElementById("hero").innerHTML = `
   <div>
@@ -317,7 +365,8 @@ document.getElementById("hero").innerHTML = `
 document.getElementById("board").innerHTML = `
   <div class="grid">
     <div class="card"><h3 class="display">Key dates</h3>
-      ${BOARD.keyDates.map(k => `<div class="row ${k.hot ? "hot" : ""}"><b>${esc(k.what)}</b><em>${esc(k.when)}</em></div>`).join("")}
+      ${keyDates.map(k => `<div class="row ${k.hot ? "hot" : ""}"><b>${esc(k.what)}</b><em>${esc(whenText(k))}</em></div>`).join("")}
+      <small class="faint">Full list on the Calendar tab.</small>
     </div>
     <div class="card"><h3 class="display">Goals by Mar 31</h3>
       ${BOARD.goals.map(g => `<div class="goal"><div class="top"><b>${esc(g.what)}</b><span>${g.now} / ${g.target}</span></div>
@@ -353,9 +402,39 @@ document.getElementById("board").innerHTML = `
     <div><div class="n display">04</div><b>What needs a vote?</b><br><span class="dim">3 of 5 decides.</span></div>
   </div>`;
 
+/* Calendar tab: dated items grouped by month in date order, a "today" line, then items with no date yet. */
+{
+  const dated = cal.filter(e => e.date).sort((a, b) => a.date.localeCompare(b.date));
+  const undated = cal.filter(e => !e.date);
+  const ev = e => {
+    const past = isPast(e), until = e.date && !past ? Math.ceil((d(e.date) - today) / 864e5) : null;
+    const day = e.date
+      ? `<div class="dow">${dow(e.date)}${e.end ? "–" + dow(e.end) : ""}</div><div class="num display">${d(e.date).getDate()}${e.end ? `<span class="rng">–${d(e.end).getDate()}</span>` : ""}</div>`
+      : `<div class="num display">?</div>`;
+    return `<div class="ev ${past ? "past" : ""} ${e.hot && !past ? "hot" : ""} ${e.date ? "" : "undated"}">
+      <div class="day">${day}</div>
+      <div class="what"><b>${esc(e.what)}</b>${e.note ? `<small>${esc(e.note)}</small>` : ""}${e.date ? "" : `<small>${esc(e.when)}</small>`}</div>
+      <div class="side"><span class="tag t-${e.type}">${typeLabel[e.type]}</span>${until === 0 ? `<span class="away">today</span>` : until ? `<span class="away">in ${until} day${until === 1 ? "" : "s"}</span>` : ""}</div>
+    </div>`;
+  };
+  let html = `<p class="section-sub" style="margin-top:18px">Every date in one list. Shows, deadlines and release day. Faded items already happened.</p>`;
+  let month = "", todayShown = false;
+  for (const e of dated) {
+    const m = d(e.date).toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    const line = !todayShown && !isPast(e) ? `<div class="todayline">TODAY · ${today.toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" }).toUpperCase()}</div>` : "";
+    if (line) todayShown = true;
+    if (m !== month) { html += `${month ? "</div>" : ""}${line}<div class="month"><h3 class="display">${m}</h3>`; month = m; }
+    else html += line;
+    html += ev(e);
+  }
+  if (month) html += "</div>";
+  if (undated.length) html += `<div class="month"><h3 class="display">No date yet</h3>${undated.map(ev).join("")}</div>`;
+  document.getElementById("calendar").innerHTML = html;
+}
+
 document.getElementById("updated").textContent = "Last updated " + BOARD.updated;
 
-/* Tabs: each one has its own link (#board, #brainstorm, #voice) so it can be shared directly. */
+/* Tabs: each one has its own link (#board, #calendar, #brainstorm, #voice) so it can be shared directly. */
 const tabs = [...document.querySelectorAll('[role="tab"]')];
 function show(id) {
   if (!document.getElementById(id)) id = "board";
